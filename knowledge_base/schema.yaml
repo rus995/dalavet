@@ -1,0 +1,52 @@
+# DalaVet Knowledge Base — Disease Card Schema v0.1.0
+# Each disease in knowledge_base/diseases/ follows this schema.
+# All fields except marked OPTIONAL are required.
+
+disease_id: string                          # уникальный ID, snake_case
+name_ru: string
+name_kz: string
+name_en: string
+latin: string                                # OPTIONAL
+
+type: enum                                   # инфекционное_бактериальное | вирусное |
+                                             # паразитарное | метаболическое |
+                                             # травматическое | репродуктивное
+
+zoonotic: boolean                            # передаётся ли человеку
+mandatory_reporting: boolean                 # обязательная регистрация в ИСЖ / гос.ветслужбе
+
+species: list                                # [КРС, овцы, козы, лошади, верблюды]
+age_risk: list                               # [новорождённые, молодняк, взрослые, ...]
+season: string                               # круглогодично | весна_лето | осень_зима | ...
+geography_ca: list                           # [высокая_KZ, средняя_KG, низкая_UZ, ...]
+
+symptoms_primary: list                       # ключевые симптомы — что фермер заметит первым
+symptoms_secondary: list                     # сопутствующие — для дифференциальной диагностики
+
+farmer_voice_kz: list                        # народные формулировки на казахском
+farmer_voice_ru: list                        # народные формулировки на русском
+
+differential: list                           # с чем можно перепутать (для уточняющих вопросов AI)
+
+triage: enum                                 # немедленно_ветврач | срочно_24ч |
+                                             # в_течение_дня | планово
+contagious_to_animals: enum                  # высокая | средняя | низкая | нет
+contagious_to_humans: enum                   # высокая | средняя | низкая | нет
+
+first_aid_field: list                        # действия фермера в полевых условиях
+treatment: string                            # с дисклеймером "только под контролем ветврача"
+prevention: list                             # вакцинация, гигиена, карантин
+
+legal_kz: list                               # ссылки на приказы Минсельхоза РК
+                                             # обязательные действия (карантин, изоляция)
+
+cv_visual_cues: list                         # для Computer Vision — что фермер фотографирует
+economic_decision_support:                   # OPTIONAL — для экономического модуля
+  cost_treatment_usd: number                 # стоимость лечения
+  cost_culling_break_even_age: number        # возраст, при котором лечение vs убой
+  notes: string
+
+sources: list                                # цитирование (WOAH, Merck, Минсельхоз)
+
+last_validated_by: string                    # ФИО ветврача-валидатора
+last_validated_date: date                    # YYYY-MM-DD
