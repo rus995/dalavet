@@ -1,0 +1,104 @@
+# DalaVet Task Ontology v0.1.0
+# Иерархия ежедневных и периодических задач животноводческой фермы.
+# AI использует это для парсинга голосовых отчётов и сборки плана дня.
+
+categories:
+
+  - id: milking
+    name_ru: Дойка
+    name_kz: Сауын
+    frequency: daily  # 1-3 раза в день
+    requires_count: true
+    requires_animal_id: false  # обычно отчитывается общим числом
+    anomaly_keywords:
+      - хлопья
+      - сгустки
+      - кровь
+      - снижение
+      - отказ
+      - кесектер
+    related_diseases: [kz_mastitis_001]
+
+  - id: feeding
+    name_ru: Кормление
+    name_kz: Жемдеу
+    frequency: daily
+    requires_count: false
+    requires_feed_type: true  # сено, силос, концентрат, ...
+    anomaly_keywords:
+      - не ест
+      - плохо ест
+      - жегісі келмейді
+
+  - id: grazing
+    name_ru: Выпас
+    name_kz: Жаю
+    frequency: daily
+    requires_count: false
+    requires_location: true  # пастбище, время выхода/возвращения
+    anomaly_keywords:
+      - потерялась
+      - не вернулась
+      - отстала
+
+  - id: cleaning
+    name_ru: Уборка стойл / сараев
+    name_kz: Қораны тазалау
+    frequency: daily
+    requires_photo: true  # фото-отчёт обязателен
+    cv_check: cleanliness_score
+
+  - id: vaccination
+    name_ru: Вакцинация
+    name_kz: Вакцинация / Екпе
+    frequency: scheduled  # по гос.календарю
+    requires_count: true
+    requires_animal_id: true
+    requires_photo: true  # фото бирки + ампулы
+    related_calendar: kz_vaccination_calendar
+
+  - id: birthing
+    name_ru: Отёл / окот
+    name_kz: Төлдеу
+    frequency: event
+    requires_animal_id: true
+    requires_photo: recommended
+    anomaly_keywords:
+      - тяжёлый отёл
+      - мёртвый
+      - задержка последа
+      - туу ауыр болды
+    related_diseases: [kz_brucellosis_001, kz_endometritis_001]
+
+  - id: breeding
+    name_ru: Случка / осеменение
+    name_kz: Ұрықтандыру
+    frequency: event
+    requires_animal_id: true
+    notes: естественное или искусственное
+
+  - id: health_check
+    name_ru: Осмотр животного
+    name_kz: Малды тексеру
+    frequency: ad_hoc  # по необходимости
+    requires_animal_id: true
+    triggers_vet_ai: true  # описание симптомов идёт сразу в Vet AI
+
+  - id: weight_check
+    name_ru: Взвешивание
+    name_kz: Өлшеу
+    frequency: weekly_or_monthly
+    requires_animal_id: true
+    requires_count: true
+
+  - id: mortality
+    name_ru: Падёж
+    name_kz: Өлім
+    frequency: event
+    requires_animal_id: true
+    requires_photo: true  # обязательно для anti-fraud
+    auto_alert: manager  # автопуш руководителю
+    triggers_vet_ai: true  # причины падежа важны для эпид-сигнала
+
+# AI парсит голос → находит category по keywords → собирает structured task
+# Если category не определена — задаёт уточняющий вопрос

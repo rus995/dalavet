@@ -1,0 +1,89 @@
+# Государственный календарь обязательной вакцинации скота РК
+# Источник: Приказы Минсельхоза РК (актуализировать при каждом релизе)
+# v0.1.0 — стартовая структура, требует валидации действующим гос.ветврачом
+
+cattle:  # КРС
+  - vaccine: brucellosis_strain_19
+    name_ru: Бруцеллёз (штамм 19)
+    age_first_dose: 4-8 месяцев (тёлки)
+    revaccination: каждый год до 5 лет, далее по схеме
+    mandatory: true
+    free_for_farmers: true  # за счёт государства
+    legal: Приказ МСХ РК «О ветеринарных мероприятиях»
+
+  - vaccine: fmd_o_a_asia1
+    name_ru: Ящур (типы O, A, Asia-1)
+    age_first_dose: 4 месяца
+    revaccination: 2 раза в год (весна/осень) в эндемичных регионах
+    mandatory: true
+    free_for_farmers: true
+
+  - vaccine: anthrax
+    name_ru: Сибирская язва
+    age_first_dose: 3 месяца
+    revaccination: ежегодно
+    mandatory: true
+    free_for_farmers: true
+
+  - vaccine: lumpy_skin_disease
+    name_ru: Нодулярный дерматит
+    age_first_dose: 4 месяца
+    revaccination: ежегодно (перед сезоном кровососущих)
+    mandatory: true (с 2016 года в РК)
+    free_for_farmers: true
+
+  - vaccine: emkar
+    name_ru: Эмкар (эмфизематозный карбункул)
+    age_first_dose: 3 месяца
+    revaccination: ежегодно
+    mandatory: true
+    free_for_farmers: true
+
+  - vaccine: pasteurellosis
+    name_ru: Пастереллёз
+    age_first_dose: по эпидобстановке
+    revaccination: при необходимости
+    mandatory: false (рекомендуемая)
+    free_for_farmers: false
+
+small_ruminants:  # МРС (овцы, козы)
+  - vaccine: brucellosis_rev_1
+    name_ru: Бруцеллёз (Rev-1)
+    age_first_dose: 4-7 месяцев
+    revaccination: по схеме
+    mandatory: true
+    free_for_farmers: true
+
+  - vaccine: anthrax
+    name_ru: Сибирская язва
+    age_first_dose: 3 месяца
+    revaccination: ежегодно
+    mandatory: true
+    free_for_farmers: true
+
+  - vaccine: ppr
+    name_ru: Чума мелких жвачных
+    age_first_dose: 3 месяца
+    revaccination: каждые 3 года (PPR live vaccine)
+    mandatory: true (в эндемичных регионах)
+    free_for_farmers: true
+
+  - vaccine: smallpox_sheep
+    name_ru: Оспа овец
+    age_first_dose: 3 месяца
+    revaccination: ежегодно
+    mandatory: true
+    free_for_farmers: true
+
+camels:  # верблюды
+  - vaccine: anthrax
+    name_ru: Сибирская язва
+    age_first_dose: 3 месяца
+    revaccination: ежегодно
+    mandatory: true
+
+# Использование AI:
+# - Каждой вакцине соответствует календарная задача типа vaccination
+# - AI напоминает фермеру за 30/14/7/1 день до срока
+# - При отчёте о вакцинации — AI требует фото бирки + ампулы (anti-fraud)
+# - Гос.ветврач района видит сводку выполнения календаря по своим фермам
